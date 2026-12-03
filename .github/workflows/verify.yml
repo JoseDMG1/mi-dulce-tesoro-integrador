@@ -1,0 +1,40 @@
+name: Verificar Prototipo2
+on:
+  push:
+  pull_request:
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: API
+        working-directory: midulcetesoro-admin-backend
+        run: |
+          npm ci
+          npm run build
+          npx jest --runInBand --coverage=false
+      - name: Panel web
+        working-directory: midulcetesoro-webadmin-frontend
+        run: |
+          npm ci
+          npm run build:prod
+      - name: Arrancar entorno aislado
+        run: |
+          cp .env.example .env
+          printf '\nMYSQL_PASSWORD=%s\nMYSQL_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" >> .env
+          ./start.sh
+      - name: Aceptación
+        run: node test/acceptance.mjs
+      - name: Detener entorno
+        if: always()
+        run: docker compose down -v
+      - name: Empaquetar fuente verificada
+        run: git archive --format=zip --output=/tmp/Prototipo2.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prototipo2
+          path: /tmp/Prototipo2.zip

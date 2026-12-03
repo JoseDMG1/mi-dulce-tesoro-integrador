@@ -1,0 +1,47 @@
+{
+  "name": "midulcetesoro-admin",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "test": "jest test --no-cache --coverage --runInBand",
+    "format": "npx prettier . --check --write",
+    "lint": "eslint .",
+    "docker:up": "docker compose up",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build"
+  },
+  "keywords": [],
+  "author": "jemgdev",
+  "license": "MIT",
+  "description": "Mi Dulce Tesoro admin backend",
+  "dependencies": {
+    "axios": "1.22.0",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "exceljs": "4.4.0",
+    "express": "4.22.3",
+    "loggerfy": "1.0.1",
+    "mysql2": "3.26.1",
+    "typeorm": "0.3.31",
+    "uuid": "11.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.26.0",
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/jest": "29.5.14",
+    "@types/uuid": "10.0.0",
+    "eslint": "9.26.0",
+    "eslint-plugin-jest": "28.11.0",
+    "globals": "16.1.0",
+    "jest": "29.7.0",
+    "prettier": "3.5.3",
+    "ts-jest": "29.2.5",
+    "ts-node": "10.9.2",
+    "typescript": "5.7.2",
+    "typescript-eslint": "8.32.0"
+  }
+}

@@ -1,0 +1,16 @@
+export abstract class Messages {
+  static readonly OPERATION_SUCCESSFUL = 'Operation successful'
+  static readonly BAD_REQUEST = 'Bad request'
+  static readonly UNAUTHORIZED = 'Unauthorize error'
+  static readonly UNCONTROLLER_ERROR = 'Uncontroller error'
+  static readonly SERVICE_UNAVAILABLE = 'Service unavailable'
+  static readonly PROCESS_ERROR = 'Process error'
+  static readonly MUST_SPEFICY_PAGE = 'Must specify page if there is a limit'
+  static readonly MUST_SPEFICY_CREDENTIALS = 'Must specify email and password'
+  static readonly MUST_SPEFICY_DATE = 'Must specify date filter'
+  static readonly MUST_SPEFICY_FILTERS = 'Must specify filters'
+  static readonly MUST_SPEFICY_BODY = 'Must specify body'
+  static readonly LIMIT_NOT_ZERO = 'Limit can not be zero'
+  static readonly PAGE_NOT_ZERO = 'Page can not be zero'
+  static readonly EXPENSE_SAVED = 'Expense saved successfuly'
+}

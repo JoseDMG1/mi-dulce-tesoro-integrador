@@ -1,0 +1,68 @@
+name: CI/CD Backend
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  ci:
+    name: Validación
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar ESLint
+        run: npm run lint
+
+      - name: Ejecutar pruebas
+        run: npm test -- --passWithNoTests
+
+      - name: Compilar aplicación
+        run: npm run build
+
+  deploy:
+    name: Despliegue Servidor MDT
+    needs: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Desplegar en Servidor local
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+
+            cd ~/mdt/midulcetesoro-admin-backend
+
+            echo "Actualizando código..."
+            git pull origin main
+
+            echo "Construyendo imagen..."
+            docker compose build
+
+            echo "Reiniciando aplicación..."
+            docker compose up -d
+
+            echo "Verificando contenedores..."
+            docker compose ps
+
+            echo "Verificando API..."
+            curl --fail http://localhost:3000/health
+
+            echo "Despliegue completado correctamente."

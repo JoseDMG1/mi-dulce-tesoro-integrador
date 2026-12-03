@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3001}
+        VITE_ENV: ${VITE_ENV:-production}
+    container_name: midulcetesoro-webadmin-frontend
+    environment:
+      MDT_BACKEND_URL: ${MDT_BACKEND_URL:-http://host.docker.internal:3001}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
